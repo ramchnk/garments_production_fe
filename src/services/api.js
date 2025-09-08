@@ -1,8 +1,13 @@
 import axios from 'axios'
 
+// Resolve API base from Vite env; fallback to same-origin 
+// Set VITE_API_ROOT like: https://your-backend-domain
+const API_ROOT = import.meta?.env?.VITE_API_ROOT || ''
+const API_BASE = `${API_ROOT}/api/v1`
+
 // Create axios instance with default config
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api/v1',
+  baseURL: API_BASE,
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json',

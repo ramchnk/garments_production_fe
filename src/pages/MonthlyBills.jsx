@@ -39,7 +39,7 @@ const { Title, Text } = Typography
 const { TextArea } = Input
 const { Option } = Select
 
-const API_BASE_URL = 'http://localhost:8000'
+const API_BASE_URL = (import.meta?.env?.VITE_API_ROOT || '')
 axios.defaults.baseURL = API_BASE_URL
 
 const GST_RATE = 0.05 // 5%

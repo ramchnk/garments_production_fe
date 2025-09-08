@@ -36,7 +36,7 @@ const { Title, Text } = Typography
 // Remove Option since we're not using Select anymore
 
 // Configure axios base URL
-const API_BASE_URL = 'http://localhost:8000'
+const API_BASE_URL = (import.meta?.env?.VITE_API_ROOT || '')
 axios.defaults.baseURL = API_BASE_URL
 
 const FabricBills = () => {

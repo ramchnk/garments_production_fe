@@ -33,7 +33,7 @@ const { Title, Text } = Typography
 const { Option } = Select
 
 // Set API base URL
-const API_BASE_URL = 'http://localhost:8000'
+const API_BASE_URL = (import.meta?.env?.VITE_API_ROOT || '')
 axios.defaults.baseURL = API_BASE_URL
 
 const CuttingActual = () => {
